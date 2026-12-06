@@ -1,0 +1,435 @@
+version: "v0.4"
+
+project:
+  name: mathoverflow-503523
+  description: >-
+    Lean 4 formalization answering MathOverflow question 503523 (posed by Elias
+    Guisado Villalgordo) in the affirmative: a finite-type morphism f : X -> Y
+    between complex schemes locally of finite type is universally closed if and
+    only if its complex analytification f^an : X^an -> Y^an is topologically
+    universally closed, without any separatedness or projectivity hypothesis.
+    Establishes unconditional Chow-free preservation of universal closedness
+    over every locally compact normed field via bounded ultrapower valuation
+    rings and standard-part specializations, a seven-way characterization over
+    C (including single-factor base change along C, Hausdorff-free compact
+    preimages, and lifting for a single countable bounded ultrapower valuation
+    ring), the quasi-compactness characterization and counterexample for
+    arbitrary morphisms, a Chow-free SGA 1 Expose XII comparison trinity with
+    doubled-scheme non-separated witnesses, and the exact algebraic-closure
+    field dichotomy for reflection across all locally compact nontrivially
+    normed fields via geometrically integral affine norm curves in arbitrary
+    characteristic.
+  authors:
+    - Shubham Milind Phal
+    - Gemini (Google DeepMind)
+  license: Apache-2.0
+  responsible_maintainers:
+    - Shubham Milind Phal
+
+classification:
+  arxiv:
+    - math.AG
+    - math.CV
+    - math.GN
+  msc2020:
+    - "14A15"
+    - "14G22"
+    - "14P99"
+    - "32C15"
+    - "54C10"
+
+sources:
+  - type: forum
+    title: "Is \"being a universally closed map\" a property preserved by analytification?"
+    authors:
+      - Elias Guisado Villalgordo
+    id: "https://mathoverflow.net/questions/503523"
+    location: "https://mathoverflow.net/questions/503523"
+    relationship: background
+    note: >-
+      MathOverflow question 503523 (asked November 5, 2025; edited November 11,
+      2025), asking whether a finite-type morphism between complex schemes
+      locally of finite type is universally closed (Stacks Project Tag 01KB) if
+      and only if its complex analytification is universally closed (Stacks
+      Project Tag 005O), without assuming separatedness or invoking Chow's
+      lemma.
+    author_endorsement: not-contacted
+  - type: original-proof
+    title: "Preservation and Reflection of Universal Closedness under Analytification"
+    authors:
+      - Shubham Milind Phal
+      - Gemini (Google DeepMind)
+    location: "paper/mathoverflow_503523.pdf"
+    relationship: other
+    note: >-
+      Companion exposition bundled at paper/mathoverflow_503523.tex and
+      paper/mathoverflow_503523.pdf with line-anchored correspondence to
+      Mathoverflow503523.lean.
+    license: Apache-2.0
+    author_endorsement: participated
+
+status:
+  scope: complete
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - Gemini
+      framework: Google DeepMind multi-agent proving harness
+      tool_setup: >-
+        Gemini multi-agent system performing proof construction, Lean 4
+        formalization against Mathlib, kernel and axiom verification,
+        comparator checking, and AMS paper preparation.
+
+fidelity:
+  divergences: ""
+
+review:
+  status: self-assessed
+  reviewers:
+    - Shubham Milind Phal
+  notes: >-
+    Verified with zero sorry declarations, strict Mathlib standard linter
+    cleanliness, standard Lean axioms only (propext, Classical.choice,
+    Quot.sound), and independent comparator verification of all 45 exported
+    theorems against Challenge.lean.
+
+alignment:
+  namespace: Mathoverflow503523
+  entrypoints:
+    - Mathoverflow503523.lean
+    - Challenge.lean
+    - Solution.lean
+  definitions:
+    - lean: Mathoverflow503523.IsTopUniversallyClosed
+      source: "paper/mathoverflow_503523.pdf (Section 2)"
+      note: "Mathoverflow503523.lean:L60. A map g : E -> F between topological spaces is universally closed (Stacks Project Tag 005O) if g is continuous and, for every topological space T and every continuous map h : T -> F, the second projection E x_F T -> T from the topological fiber product is a closed map."
+    - lean: Mathoverflow503523.IsTopSeparated
+      source: "paper/mathoverflow_503523.pdf (Section 2)"
+      note: "Mathoverflow503523.lean:L69. A map g : E -> F between topological spaces is separated (Stacks Project Tag 0CY0) if g is continuous and the diagonal {p in E x_F E | p.1 = p.2} is closed in the topological fiber product E x_F E."
+    - lean: Mathoverflow503523.FieldAnalytification
+      source: "paper/mathoverflow_503523.pdf (Section 3)"
+      note: "Mathoverflow503523.lean:L523. The underlying point set of the K-analytification of a K-scheme pX : X -> Spec K, realized as the type of K-scheme sections Spec K -> X of pX."
+    - lean: Mathoverflow503523.evalFieldSection
+      source: "paper/mathoverflow_503523.pdf (Section 3)"
+      note: "Mathoverflow503523.lean:L530. Evaluation of a local regular section a in Gamma(X, U) at a K-valued point x : Spec K -> X factoring through an open subscheme U <= X, obtained from Gamma(X, U) -> Gamma(Spec K, top) ~= K."
+    - lean: Mathoverflow503523.fieldChartTopology
+      source: "paper/mathoverflow_503523.pdf (Section 3)"
+      note: "Mathoverflow503523.lean:L537. The pointwise-evaluation topology on the chart U(K) <= FieldAnalytification K pX attached to an open subscheme U <= X and a topological field K."
+    - lean: Mathoverflow503523.instTopologicalSpaceFieldAnalytification
+      source: "paper/mathoverflow_503523.pdf (Section 3)"
+      note: "Mathoverflow503523.lean:L545. The global K-analytic topology on FieldAnalytification K pX, glued across all affine open subschemes U <= X by taking the finest topology making every affine chart inclusion continuous."
+    - lean: Mathoverflow503523.fieldAnalytificationMap
+      source: "paper/mathoverflow_503523.pdf (Section 3)"
+      note: "Mathoverflow503523.lean:L553. The K-analytified map induced by a morphism f : X -> Y of K-schemes satisfying f >> pY = pX."
+    - lean: Mathoverflow503523.toZariski
+      source: "paper/mathoverflow_503523.pdf (Section 3)"
+      note: "Mathoverflow503523.lean:L561. The canonical comparison map iota_X : FieldAnalytification K pX -> X sending a K-point x : Spec K -> X to the image of the unique prime ideal bot of K."
+    - lean: Mathoverflow503523.ComplexAnalytification
+      source: "paper/mathoverflow_503523.pdf (Section 3)"
+      note: "Mathoverflow503523.lean:L567. The complex analytification X^an of a C-scheme pX : X -> Spec C (SGA 1, Expose XII, 1.1-1.2), realized as FieldAnalytification C pX equipped with its glued Euclidean topology."
+    - lean: Mathoverflow503523.complexAnalytificationMap
+      source: "paper/mathoverflow_503523.pdf (Section 3)"
+      note: "Mathoverflow503523.lean:L571. The complex analytification f^an : X^an -> Y^an of a morphism f : X -> Y of C-schemes."
+    - lean: Mathoverflow503523.affineAnalytificationEquiv
+      source: "paper/mathoverflow_503523.pdf (Section 3)"
+      note: "Mathoverflow503523.lean:L1105. Canonical equivalence between the K-analytification of an affine K-scheme Spec A and the type A ->a[K] K of K-algebra homomorphisms."
+    - lean: Mathoverflow503523.affineSpaceAnalytificationHomeomorph
+      source: "paper/mathoverflow_503523.pdf (Section 3)"
+      note: "Mathoverflow503523.lean:L1298. The K-analytification of affine n-space A^n_K = Spec K[T_1, ..., T_n] is canonically homeomorphic to K^n with its product topology."
+    - lean: Mathoverflow503523.pullbackAnalytificationHomeomorph
+      source: "paper/mathoverflow_503523.pdf (Section 3)"
+      note: "Mathoverflow503523.lean:L1885. Compatibility with arbitrary scheme fiber products (SGA 1, Expose XII, 1.2): for any two morphisms f : X -> S and g : Y -> S of K-schemes, the K-analytification of X x_S Y is canonically homeomorphic to the topological fiber product X(K) x_{S(K)} Y(K)."
+    - lean: Mathoverflow503523.ultraZeroIdeal
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.1; Section 4)"
+      note: "Mathoverflow503523.lean:L1929. The maximal ideal of I -> K consisting of functions vanishing along an ultrafilter U."
+    - lean: Mathoverflow503523.UltraField
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.1; Section 4)"
+      note: "Mathoverflow503523.lean:L1940. The ultrapower field K_U = (I -> K) / ultraZeroIdeal K U."
+    - lean: Mathoverflow503523.instFieldUltraField
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.1; Section 4)"
+      note: "Mathoverflow503523.lean:L1962. Field structure on the ultrapower UltraField K U."
+    - lean: Mathoverflow503523.boundedUltraSubalgebra
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.1; Section 4)"
+      note: "Mathoverflow503523.lean:L1968. The K-subalgebra O_U <= UltraField K U of U-bounded classes in the ultrapower of a normed field K."
+    - lean: Mathoverflow503523.BoundedUltraRing
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.1; Section 4)"
+      note: "Mathoverflow503523.lean:L1993. The bounded ultrapower valuation ring O_U of a normed field K along an ultrafilter U."
+    - lean: Mathoverflow503523.natNonprincipalUltrafilter
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.1; Section 4)"
+      note: "Mathoverflow503523.lean:L2613. A fixed nonprincipal ultrafilter on Nat refining the cofinite filter Filter.atTop, used to form a single countable bounded ultrapower test valuation ring."
+    - lean: Mathoverflow503523.CountableUltraField
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.1; Section 4)"
+      note: "Mathoverflow503523.lean:L2618. The single countable ultrapower field K^Nat / m_U of a field K along natNonprincipalUltrafilter."
+    - lean: Mathoverflow503523.CountableUltraRing
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.1; Section 4)"
+      note: "Mathoverflow503523.lean:L2623. The single countable bounded ultrapower valuation ring O_U <= CountableUltraField K of a normed field K along natNonprincipalUltrafilter."
+    - lean: Mathoverflow503523.HasCountableUltraExistence
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.1; Section 4)"
+      note: "Mathoverflow503523.lean:L2628. Existence of diagonal lifts for a scheme morphism f : X -> Y against the single fixed countable bounded ultrapower valuation ring (CountableUltraRing K, CountableUltraField K)."
+    - lean: Mathoverflow503523.HasCountableUltraUniqueness
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.1; Section 4)"
+      note: "Mathoverflow503523.lean:L2640. Uniqueness of diagonal lifts for a scheme morphism f : X -> Y against the single fixed countable bounded ultrapower valuation ring (CountableUltraRing K, CountableUltraField K)."
+    - lean: Mathoverflow503523.HasCountableUltraCriterion
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.1; Section 4)"
+      note: "Mathoverflow503523.lean:L2650. Combined existence and uniqueness of diagonal lifts against the single fixed countable bounded ultrapower valuation ring (CountableUltraRing K, CountableUltraField K)."
+    - lean: Mathoverflow503523.projectiveSpace
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.4; Section 6)"
+      note: "Mathoverflow503523.lean:L6450. Complex projective n-space Proj C[X_0, ..., X_n] with the standard total-degree grading."
+    - lean: Mathoverflow503523.projectiveSpaceToSpec
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.4; Section 6)"
+      note: "Mathoverflow503523.lean:L6456. The canonical structure morphism from complex projective n-space to Spec C."
+    - lean: Mathoverflow503523.doubleScheme
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.4; Section 6)"
+      note: "Mathoverflow503523.lean:L6922. The scheme obtained by doubling a scheme X along an open subscheme U, constructed as the pushout of two copies of the open immersion U.iota : U.toScheme -> X."
+    - lean: Mathoverflow503523.doubleInl
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.4; Section 6)"
+      note: "Mathoverflow503523.lean:L6926. The first open-branch inclusion X -> doubleScheme X U."
+    - lean: Mathoverflow503523.doubleInr
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.4; Section 6)"
+      note: "Mathoverflow503523.lean:L6930. The second open-branch inclusion X -> doubleScheme X U."
+    - lean: Mathoverflow503523.doubleFold
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.4; Section 6)"
+      note: "Mathoverflow503523.lean:L6934. The canonical fold morphism doubleScheme X U -> X collapsing both branches via id X."
+    - lean: Mathoverflow503523.PreservesUniversalClosedness
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.5; Section 7)"
+      note: "Mathoverflow503523.lean:L7410. A topological field K preserves universal closedness under K-analytification if every universally closed K-morphism f : X -> Y between arbitrary K-schemes induces a topologically universally closed map f(K) : X(K) -> Y(K)."
+    - lean: Mathoverflow503523.ReflectsFiniteTypeUniversalClosedness
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.5; Section 7)"
+      note: "Mathoverflow503523.lean:L7425. A topological field K reflects universal closedness for finite-type morphisms under K-analytification if every finite-type K-morphism f : X -> Y between K-schemes locally of finite type whose induced map f(K) : X(K) -> Y(K) is topologically universally closed is algebraically universally closed."
+    - lean: Mathoverflow503523.normHomogPoly
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.5; Section 7)"
+      note: "Mathoverflow503523.lean:L7433. The homogenized norm form F_P(x, y) = sum_{j = 0}^d a_j x^j y^{d - j} in K[x, y] attached to a univariate polynomial P(T) = sum_{j = 0}^d a_j T^j of degree d = P.natDegree."
+    - lean: Mathoverflow503523.normCurvePoly
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.5; Section 7)"
+      note: "Mathoverflow503523.lean:L7440. The inhomogeneous affine norm-curve polynomial G_P(x, y) = F_P(x, y) - x^{d - 1} in K[x, y] attached to P in K[T] of degree d = P.natDegree."
+  statements:
+    - lean: Mathoverflow503523.isTopUniversallyClosed_iff_isProperMap
+      source: "paper/mathoverflow_503523.pdf (Section 2)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L100. Equivalence between pullback universal closedness (Stacks Project Tag 005O) and Bourbaki properness IsProperMap (Stacks Project Tag 005R), with no separation assumptions on source or target."
+    - lean: Mathoverflow503523.isTopUniversallyClosed_iff_closed_and_compact_fibers
+      source: "paper/mathoverflow_503523.pdf (Section 2)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L141. Product characterization of IsTopUniversallyClosed and its equivalence with closedness plus quasi-compact fibers (without Hausdorffness)."
+    - lean: Mathoverflow503523.IsTopUniversallyClosed.pullback_isClosedMap
+      source: "paper/mathoverflow_503523.pdf (Section 2)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L149. A topologically universally closed map remains universally closed after pulling back along topological spaces in any universe level."
+    - lean: Mathoverflow503523.affineChart_isOpenEmbedding
+      source: "paper/mathoverflow_503523.pdf (Section 3)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L928. Every affine open subscheme U <= X induces a topological open embedding of its evaluation chart U(K) into the global K-analytification FieldAnalytification K pX, with open range {x | toZariski K pX x in U}."
+    - lean: Mathoverflow503523.toZariski_continuous
+      source: "paper/mathoverflow_503523.pdf (Section 3)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L994. The canonical comparison map toZariski K pX : FieldAnalytification K pX -> X is continuous."
+    - lean: Mathoverflow503523.fieldAnalytificationMap_continuous
+      source: "paper/mathoverflow_503523.pdf (Section 3)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L1020. Functoriality of K-analytification: every morphism f : X -> Y of K-schemes induces a continuous map fieldAnalytificationMap K f hf (with no finite-type hypothesis)."
+    - lean: Mathoverflow503523.specMap_appLE_top_eq
+      source: "paper/mathoverflow_503523.pdf (Section 3)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L1067. Evaluating the top-section map of Spec.map psi : Spec K -> Spec A against the global-section isomorphism on Spec A recovers the underlying ring homomorphism psi."
+    - lean: Mathoverflow503523.affineSection_appLE_commutes
+      source: "paper/mathoverflow_503523.pdf (Section 3)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L1078. Any K-scheme section x : Spec K -> Spec A induces a K-algebra homomorphism on global sections."
+    - lean: Mathoverflow503523.affineSection_specMap_leftInv
+      source: "paper/mathoverflow_503523.pdf (Section 3)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L1093. Reconstructing a morphism x : Spec K -> Spec A from its induced map on global sections recovers x."
+    - lean: Mathoverflow503523.affinePresentation_isClosedEmbedding
+      source: "paper/mathoverflow_503523.pdf (Section 3)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L1197. Exact agreement with the SGA 1, Expose XII, 1.1-1.2 affine model: for any surjective K-algebra presentation pi : K[T_1, ..., T_n] ->a[K] A, evaluating on the coordinate generators pi(T_j) is a topological closed embedding of (Spec A)(K) into K^n with exact image the closed common zero locus V(ker pi) <= K^n (independent of presentation, allowing nilpotents in A)."
+    - lean: Mathoverflow503523.pullbackAnalytification_inv_continuous
+      source: "paper/mathoverflow_503523.pdf (Section 3)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L1800. Continuity of the canonical map from the topological fiber product X(K) x_{S(K)} Y(K) to the K-analytification of the scheme fiber product X x_S Y."
+    - lean: Mathoverflow503523.ultraZeroIdeal_isMaximal
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.1; Section 4)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L1944. The ideal ultraZeroIdeal K U of functions vanishing along an ultrafilter U is maximal."
+    - lean: Mathoverflow503523.universallyClosed_preserved_of_properSpace
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.1; Section 4)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L2541. Unconditional Chow-free preservation of universal closedness over any locally compact normed field K: for arbitrary K-schemes X and Y (with no finite-type, separatedness, quasi-separatedness, or Noetherian assumptions) and any universally closed K-morphism f : X -> Y, the induced map fieldAnalytificationMap K f hf : X(K) -> Y(K) is topologically universally closed (Stacks Project Tag 005O)."
+    - lean: Mathoverflow503523.universallyClosed_implies_analytification_universallyClosed
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.1; Section 4)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L2605. Unconditional complex preservation: for arbitrary C-schemes X and Y and any universally closed C-morphism f : X -> Y, the complex analytification f^an : X^an -> Y^an is topologically universally closed (with no finite-type or separatedness hypotheses)."
+    - lean: Mathoverflow503523.countableUltraRing_isValuationRing
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.1; Section 4)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L2656. Algebraic structure of the single countable bounded ultrapower ring: it is a valuation ring with fraction field CountableUltraField K, equipped with a surjective standard-part K-algebra homomorphism onto K whose kernel is its unique maximal ideal."
+    - lean: Mathoverflow503523.toZariski_injective_and_range_closedPoints
+      source: "paper/mathoverflow_503523.pdf (Theorems 1.2 and 1.3; Section 5)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L3051. Hilbert Nullstellensatz bijection: for every scheme X locally of finite type over an algebraically closed field K, toZariski maps X(K) injectively onto the set of Zariski-closed points of X."
+    - lean: Mathoverflow503523.isClosed_iff_analytification_isClosed_of_isLocallyConstructible
+      source: "paper/mathoverflow_503523.pdf (Theorems 1.2 and 1.3; Section 5)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L4081. SGA 1, Expose XII, Corollary 2.3: for any scheme X locally of finite type over a locally compact algebraically closed nontrivially normed field K, a locally constructible subset E of X is Zariski-closed if and only if its preimage in X(K) is closed for the K-analytic topology."
+    - lean: Mathoverflow503523.universallyClosed_iff_fieldAnalytification_of_isAlgClosed
+      source: "paper/mathoverflow_503523.pdf (Theorems 1.2 and 1.3; Section 5)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L5331. Complete characterization over any locally compact algebraically closed nontrivially normed field K: a quasi-compact morphism f : X -> Y between schemes locally of finite type over K is universally closed if and only if its K-analytification is topologically universally closed."
+    - lean: Mathoverflow503523.mo_503523
+      source: "paper/mathoverflow_503523.pdf (Theorems 1.2 and 1.3; Section 5)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L5373. Main theorem answering MathOverflow 503523 (Elias Guisado Villalgordo): a quasi-compact morphism f : X -> Y locally of finite type between schemes locally of finite type over C is universally closed in the category of schemes if and only if its complex analytification f^an is topologically universally closed."
+    - lean: Mathoverflow503523.isTopUniversallyClosed_iff_isCompact_preimage
+      source: "paper/mathoverflow_503523.pdf (Theorems 1.2 and 1.3; Section 5)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L5383. Compact-preimage equivalence (without any separatedness assumption on X or Y): for any morphism f : X -> Y between schemes locally of finite type over a locally compact normed field K, f^an is topologically universally closed if and only if the preimage under f^an of every compact subset of Y(K) is compact in X(K)."
+    - lean: Mathoverflow503523.universallyClosed_analytification_tfae
+      source: "paper/mathoverflow_503523.pdf (Theorems 1.2 and 1.3; Section 5)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L5437. Seven-way characterization of universal closedness under complex analytification for any quasi-compact morphism f : X -> Y between schemes locally of finite type over C, including the single-base-change criterion along C = (A^1_C)^an, Bourbaki properness, compact preimages, and the single-valuation-ring valuative criterion over CountableUltraRing C."
+    - lean: Mathoverflow503523.universallyClosed_base_iff_compactSpace
+      source: "paper/mathoverflow_503523.pdf (Theorems 1.2 and 1.3; Section 5)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L5519. Absolute specialization over Spec C (without separatedness): a finite-type C-scheme X has universally closed structure morphism pX : X -> Spec C if and only if X^an is quasi-compact (CompactSpace)."
+    - lean: Mathoverflow503523.universallyClosed_iff_quasiCompact_and_analytification
+      source: "paper/mathoverflow_503523.pdf (Theorems 1.2 and 1.3; Section 5)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L5538. Complete characterization for arbitrary morphisms between schemes locally of finite type over C (dropping the a priori quasi-compactness assumption): f is universally closed if and only if f is quasi-compact and f^an is topologically universally closed."
+    - lean: Mathoverflow503523.nonQuasiCompact_counterexample
+      source: "paper/mathoverflow_503523.pdf (Theorems 1.2 and 1.3; Section 5)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L5553. Sharpness of quasi-compactness: f : coprod_{n : Nat} Spec C -> A^1_C sending the n-th point to n in C is locally of finite type and separated between schemes locally of finite type over C, and its analytification f^an is both topologically universally closed and topologically separated (closed embedding Nat -> C), yet f is neither quasi-compact nor closed nor universally closed."
+    - lean: Mathoverflow503523.isSeparated_preserved
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.4; Section 6)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L5832. Unconditional preservation of separatedness: for every topological T1 field K (with continuous inversion) and every separated morphism f : X -> Y of arbitrary K-schemes, the induced map f(K) : X(K) -> Y(K) is topologically separated."
+    - lean: Mathoverflow503523.isSeparated_iff_fieldAnalytification_of_isAlgClosed
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.4; Section 6)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L5924. Separatedness comparison over any locally compact algebraically closed nontrivially normed field K (SGA 1, Expose XII, Proposition 3.1): a K-morphism f : X -> Y between K-schemes locally of finite type (with no quasi-compactness hypothesis on f) is separated if and only if f(K) : X(K) -> Y(K) is topologically separated."
+    - lean: Mathoverflow503523.isSeparated_analytification_tfae
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.4; Section 6)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L6357. Three-way characterization of separatedness for any C-morphism f : X -> Y between C-schemes locally of finite type (with no quasi-compactness hypothesis on f), combining SGA 1, Expose XII, Proposition 3.1 with uniqueness of lifts against the single countable bounded ultrapower valuation ring (CountableUltraRing C, CountableUltraField C)."
+    - lean: Mathoverflow503523.isSeparated_base_iff_t2Space
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.4; Section 6)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L6373. A C-scheme X locally of finite type is separated over Spec C if and only if its complex analytification X^an is Hausdorff (T2Space)."
+    - lean: Mathoverflow503523.isProper_analytification_tfae
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.4; Section 6)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L6387. Chow-free four-way characterization of properness (SGA 1, Expose XII, Proposition 3.2) for any C-morphism f : X -> Y between C-schemes locally of finite type, obtained by intersecting the universal-closedness and separatedness equivalences together with the combined single-valuation-ring criterion against (CountableUltraRing C, CountableUltraField C)."
+    - lean: Mathoverflow503523.isProper_iff_analytification
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.4; Section 6)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L6426. Chow-free properness comparison for finite-type morphisms over C (SGA 1, Expose XII, Proposition 3.2): a quasi-compact C-morphism f : X -> Y between C-schemes locally of finite type is proper if and only if f^an is both topologically universally closed and topologically separated."
+    - lean: Mathoverflow503523.isProper_base_iff_compactSpace_and_t2Space
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.4; Section 6)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L6437. A finite-type C-scheme X is proper over Spec C if and only if its complex analytification X^an is compact and Hausdorff."
+    - lean: Mathoverflow503523.projectiveSpace_analytification_compact_t2
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.4; Section 6)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L6504. For every n : Nat, complex projective n-space is proper over Spec C and its complex analytification is compact and Hausdorff."
+    - lean: Mathoverflow503523.surjective_iff_analytification_surjective
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.4; Section 6)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L6618. Surjectivity comparison for quasi-compact morphisms between C-schemes locally of finite type: f is surjective on scheme-theoretic points if and only if f^an is surjective."
+    - lean: Mathoverflow503523.closure_analytification_eq_preimage_closure
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.4; Section 6)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L6733. Closure comparison for locally constructible sets (SGA 1, Expose XII, Corollary 2.2): on any scheme Y locally of finite type over a locally compact algebraically closed nontrivially normed field K, the K-analytic closure of the preimage of a locally constructible set E equals the preimage of its Zariski closure."
+    - lean: Mathoverflow503523.denseRange_iff_analytification_denseRange
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.4; Section 6)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L6802. Dominant-morphism comparison for quasi-compact morphisms between C-schemes locally of finite type: f has Zariski-dense image if and only if f^an has analytically dense image."
+    - lean: Mathoverflow503523.affineLine_closed_not_universallyClosed
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.4; Section 6)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L6881. Contrast between closedness and universal closedness on the complex affine line: the structure morphism Spec C[T] -> Spec C is of finite type, separated, and closed both Zariski-theoretically and complex-analytically, yet fails to be universally closed on either side and has non-compact analytification."
+    - lean: Mathoverflow503523.doubleFold_universallyClosed
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.4; Section 6)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L7049. For every scheme X and every open subscheme U of X, the fold morphism doubleFold X U : doubleScheme X U -> X is universally closed, quasi-compact, and locally of finite type."
+    - lean: Mathoverflow503523.doubleFold_not_isSeparated
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.4; Section 6)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L7128. Whenever X is reduced and U is a dense proper open subscheme of X, the fold morphism doubleFold X U : doubleScheme X U -> X is non-separated (and therefore non-proper)."
+    - lean: Mathoverflow503523.doubledAffineLine_fold_witness
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.4; Section 6)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L7151. Relative non-separated universally closed witness over C: the fold morphism from the affine line with doubled origin onto A^1_C is finite-type and universally closed (both algebraically and complex-analytically), yet neither separated nor proper, and the total space (A^1_dbl)^an is neither Hausdorff nor compact."
+    - lean: Mathoverflow503523.doubledProjectiveLine_witness
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.4; Section 6)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L7225. Absolute non-separated universally closed witness over C: the projective line P^1_C with a doubled point has finite-type universally closed structure morphism pX : X -> Spec C whose complex analytification X^an is compact (and pX^an is universally closed), yet pX is neither separated nor proper, X^an is non-Hausdorff, and X^an contains a compact non-closed subset."
+    - lean: Mathoverflow503523.preservesUniversalClosedness_of_properSpace
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.5; Section 7)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L7417. Every locally compact normed field K (Archimedean or non-Archimedean, algebraically closed or not) unconditionally preserves universal closedness under K-analytification."
+    - lean: Mathoverflow503523.normCurvePoly_geometricallyIrreducible
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.5; Section 7)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L7604. All-characteristic geometric irreducibility of normCurvePoly P: for every field K, every monic irreducible polynomial P in K[T] with 2 <= P.natDegree, and every field extension L / K (without separability or characteristic hypotheses), G_P(x, y) = F_P(x, y) - x^{d - 1} remains irreducible in L[x, y], and the quotient L[x, y] / (G_P) is an integral domain."
+    - lean: Mathoverflow503523.normCurve_counterexample
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.5; Section 7)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L8339. All-characteristic norm-curve counterexample to reflection over non-algebraically-closed locally compact nontrivially normed fields: for every monic irreducible polynomial P in K[T] of degree d >= 2, the affine plane curve C_P = Spec (K[x, y] / (F_P(x, y) - x^{d - 1})) is of finite type, separated, and geometrically integral over K, and its K-point space C_P(K) is compact, Hausdorff, and infinite (so pC(K) is surjective, universally closed, and separated), yet the base change of pC to A^1_K fails to be closed, so pC is neither universally closed nor proper."
+    - lean: Mathoverflow503523.universalClosedness_reflection_iff_isAlgClosed
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.5; Section 7)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L8416. Exact field dichotomy for reflection of universal closedness across all locally compact nontrivially normed fields K: whereas preservation holds unconditionally for every such K, reflection for finite-type morphisms holds if and only if K is algebraically closed."
+    - lean: Mathoverflow503523.realCircle_counterexample
+      source: "paper/mathoverflow_503523.pdf (Theorem 1.5; Section 7)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow503523.lean:L8550. Concrete real-algebraic counterexample over R (P(T) = T^2 + 1): the affine plane circle C_R = Spec (R[x, y] / (x^2 + y^2 - x)) is of finite type, separated, and geometrically integral over R, with C_R(R) homeomorphic to the compact Euclidean circle {(x, y) in R^2 : (x - 1/2)^2 + y^2 = 1/4} (compact, Hausdorff, infinite, with universally closed and separated projection to (Spec R)(R)), yet C_R -> Spec R has non-closed pullback to A^1_R and is neither universally closed nor proper."
