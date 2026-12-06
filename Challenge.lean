@@ -8,6 +8,7 @@ public import Mathlib.RingTheory.NoetherNormalization
 public import Mathlib.Topology.Maps.Proper.UniversallyClosed
 
 @[expose] public section
+set_option maxSynthPendingDepth 3
 
 namespace Mathoverflow503523
 
