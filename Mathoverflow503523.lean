@@ -1760,8 +1760,8 @@ private lemma continuous_to_chart_of_tensor_lift (K : Type) [Field K]
     rw [top_le_preimage_iff, ← hφr_fac r]
     exact Set.mem_range_self _
   have hcont_t : ∀ u : TensorProduct R A B, Continuous (fun r : α ↦ φr r u) := fun u ↦
-    TensorProduct.induction_on u
-      (continuous_const.congr fun r ↦ (map_zero (φr r)).symm)
+    TensorProduct.inductionOn
+      u
       (fun a b ↦ ((hcontA a).mul (hcontB b)).congr fun r ↦ (hφr_tmul r a b).symm)
       (fun u₁ u₂ hu₁ hu₂ ↦ (hu₁.add hu₂).congr fun r ↦ (map_add (φr r) u₁ u₂).symm)
   have hle_jP : (⊤ : (Spec (.of (TensorProduct R A B))).Opens) ≤ jP ⁻¹ᵁ O :=
@@ -3727,7 +3727,7 @@ private lemma affineDomain_basicOpen_dense (K : Type) [NontriviallyNormedField K
         change ψB (b - b') = 0
         rw [map_sub, hψB_P (MvPolynomial.C c), MvPolynomial.eval_C, sub_self]
       have hmemA : b.1 - ι (MvPolynomial.C c) ∈ 𝔪 := by
-        have h1 : b - b' ∈ Ideal.comap (algebraMap B A) 𝔪 := hunder.symm ▸ hmem
+        have h1 : b - b' ∈ Ideal.under B 𝔪 := hunder.symm ▸ hmem
         exact Ideal.mem_comap.mp h1
       have hφ0 : b.1 - ι (MvPolynomial.C c) ∈ RingHom.ker φ.toRingHom := by rwa [hφker]
       change φ (b.1 - ι (MvPolynomial.C c)) = 0 at hφ0
@@ -4384,7 +4384,7 @@ private lemma tensor_mvPoly_quot_surj {R A S : Type} [CommRing R] [CommRing A] [
     rw [hg0, TensorProduct.zero_tmul]
   have hsurj : Function.Surjective ψS := by
     intro u
-    refine TensorProduct.induction_on u ⟨0, map_zero ψS⟩ ?_ ?_
+    refine TensorProduct.inductionOn u ?_ ?_
     · intro a s
       rcases hπ a with ⟨Q, rfl⟩
       refine ⟨MvPolynomial.C s * MvPolynomial.map (algebraMap R S) Q, ?_⟩
@@ -4502,16 +4502,16 @@ private noncomputable def tensorBaseRingEquiv {R R₀ A T T₀ : Type}
   exact
     { toFun := toLin
       invFun := invLin
-      left_inv := fun u ↦ TensorProduct.induction_on u (by rw [map_zero, map_zero])
+      left_inv := fun u ↦ TensorProduct.inductionOn u
         (fun a t ↦ congrArg (TensorProduct.tmul R a) (eT.symm_apply_apply t))
         (fun _ _ h₁ h₂ ↦ by rw [map_add, map_add, h₁, h₂])
-      right_inv := fun u ↦ TensorProduct.induction_on u (by rw [map_zero, map_zero])
+      right_inv := fun u ↦ TensorProduct.inductionOn u
         (fun a t ↦ congrArg (TensorProduct.tmul R₀ a) (eT.apply_symm_apply t))
         (fun _ _ h₁ h₂ ↦ by rw [map_add, map_add, h₁, h₂])
-      map_mul' := fun x y ↦ TensorProduct.induction_on x
-        (by rw [zero_mul, map_zero, zero_mul])
-        (fun a₁ t₁ ↦ TensorProduct.induction_on y
-          (by rw [mul_zero, map_zero, mul_zero])
+      map_mul' := fun x y ↦
+        TensorProduct.inductionOn x
+        (fun a₁ t₁ ↦
+          TensorProduct.inductionOn y
           (fun a₂ t₂ ↦ by
             rw [Algebra.TensorProduct.tmul_mul_tmul]
             change TensorProduct.tmul R₀ (a₁ * a₂) (eT (t₁ * t₂)) =
@@ -6403,11 +6403,11 @@ theorem isProper_analytification_tfae
     have hqc : QuasiCompact f := inferInstance
     have huc : UniversallyClosed f := inferInstance
     exact ⟨hqc,
-      ((@universallyClosed_analytification_tfae _ _ pX pY hlftX hlftY f hf hqc).out 0 6).mp huc,
+      ((@universallyClosed_analytification_tfae _ _ pX pY hlftX hlftY f hf hqc).out 1 7).mp huc,
       hasCountableUltraUniqueness_of_isSeparated ℂ f⟩
   tfae_have 4 → 2 := fun ⟨hqc, hex, huniq⟩ ↦
     ⟨hqc,
-      ((@universallyClosed_analytification_tfae _ _ pX pY hlftX hlftY f hf hqc).out 6 1).mp hex,
+      ((@universallyClosed_analytification_tfae _ _ pX pY hlftX hlftY f hf hqc).out 7 2).mp hex,
       isTopSeparated_of_hasCountableUltraUniqueness ℂ pX pY f hf huniq⟩
   tfae_have 2 ↔ 3 := and_congr_right fun _ ↦
     and_congr_left fun _ ↦ isTopUniversallyClosed_iff_isProperMap _
@@ -6430,7 +6430,7 @@ theorem isProper_iff_analytification
     IsProper f ↔
       IsTopUniversallyClosed (complexAnalytificationMap f hf) ∧
         IsTopSeparated (complexAnalytificationMap f hf) :=
-  ((isProper_analytification_tfae pX pY f hf).out 0 1).trans (and_iff_right hqc)
+  ((isProper_analytification_tfae pX pY f hf).out 1 2).trans (and_iff_right hqc)
 
 /-- A finite-type `C`-scheme `X` is proper over `Spec C` if and only if its complex analytification
 `X^an` is compact and Hausdorff. -/
@@ -6983,7 +6983,7 @@ private lemma doubleScheme_openCover_lft (X : Scheme.{0}) (U : X.Opens) :
   let ι : Bool → (X ⟶ doubleScheme X U) :=
     fun b ↦ cond b (doubleInl X U) (doubleInr X U)
   have hι_open : ∀ b : Bool, IsOpenImmersion (ι b) := fun b ↦ by
-    cases b <;> dsimp [ι] <;> infer_instance
+    cases b <;> dsimp [ι, cond] <;> infer_instance
   have hι_fac : ∀ b : Bool, ι b ≫ doubleFold X U = 𝟙 X := fun b ↦ by
     cases b
     · exact Limits.pushout.inr_desc (𝟙 X) (𝟙 X) rfl
